@@ -1,13 +1,13 @@
 import type { IconColors } from "./custom-colors.ts";
 
-/** Theme variants. VS Code uses one icon set for both of its high contrast themes. */
+/** Icon color sets. VS Code uses one set for both of its high contrast themes. */
 export const variants = ["light", "dark", "contrast"] as const;
 export type Variant = (typeof variants)[number];
 
 /** Backgrounds each variant has to stay readable on. */
 export const backgrounds: Record<Variant, string[]> = {
   light: ["#FFFFFF"],
-  dark: ["#1F1F1F"],
+  dark: ["#1F1F1F", "#000000"],
   contrast: ["#000000", "#FFFFFF"],
 };
 

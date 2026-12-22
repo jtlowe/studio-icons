@@ -7,6 +7,7 @@
   - Feature: Icons for many more file types, including .mjs, .cjs, .yml, .slnx, .vue, .xaml, and Dockerfile.
   - Feature: Library icons for many types Visual Studio does not register, including shader, 3D, report, log, patch, Bicep, and package files.
   - Feature: Files without a known extension now get an icon from their language.
+  - Feature: Optional Studio Icons (High Contrast Dark) and Studio Icons (High Contrast Light) themes, with stronger colors for one high contrast theme each.
   - Fix: High contrast icons are now visible in the light high contrast theme.
   - Change: New logo with the Visual Studio 2026 folder shape.
   - Change: Requires VS Code 1.90 or later.

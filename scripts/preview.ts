@@ -10,6 +10,8 @@ const panes: [string, Variant, string, string][] = [
   ["Dark", "dark", "#1F1F1F", "#CCCCCC"],
   ["High contrast dark", "contrast", "#000000", "#FFFFFF"],
   ["High contrast light", "contrast", "#FFFFFF", "#000000"],
+  ["Studio Icons (High Contrast Dark)", "dark", "#000000", "#FFFFFF"],
+  ["Studio Icons (High Contrast Light)", "light", "#FFFFFF", "#000000"],
 ];
 const usedFor = (name: string) =>
   Object.entries({ ...associations.fileExtensions, ...associations.fileNames })

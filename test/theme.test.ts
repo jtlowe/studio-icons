@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { customColors } from "../src/custom-colors.ts";
 import { folders, overrides, replacesVisualStudio } from "../src/mappings/overrides.ts";
@@ -8,10 +8,11 @@ import { backgrounds, contrast, themeColor, variants } from "../src/palette.ts";
 import { paths } from "../src/paths.ts";
 import { colorsOf } from "../src/svg.ts";
 import { associate, associations, iconSource, usedIcons, visualStudioMap } from "../src/theme.ts";
+import manifest from "../package.json" with { type: "json" };
 import previous from "./associations-1.6.6.json" with { type: "json" };
 
 type Section = Record<string, string | Record<string, string>>;
-const theme = JSON.parse(readFileSync(paths.themeFile, "utf8"));
+const theme = JSON.parse(readFileSync(paths.themeFiles.contrast, "utf8"));
 const sections: Record<string, Section> = { dark: theme, light: theme.light, contrast: theme.highContrast };
 
 const iconIds = (section: Section) =>
@@ -32,8 +33,27 @@ test("every association points to a definition of its own variant", () => {
 
 test("every definition has a file, and every file has a definition", () => {
   const defined = Object.values<{ iconPath: string }>(theme.iconDefinitions).map((d) => d.iconPath);
-  for (const path of defined) assert.ok(existsSync(join(dirname(paths.themeFile), path)), path);
+  for (const path of defined) assert.ok(existsSync(join(dirname(paths.themeFiles.contrast), path)), path);
   assert.deepEqual(defined.map((p) => basename(p)).sort(), readdirSync(paths.distIcons).sort());
+});
+
+test("the optional themes differ only in their high contrast icons", () => {
+  for (const variant of ["dark", "light"] as const) {
+    const { iconDefinitions, highContrast, ...rest } = JSON.parse(readFileSync(paths.themeFiles[variant], "utf8"));
+    const { iconDefinitions: allDefinitions, highContrast: _, ...expected } = theme;
+    const { light, ...dark } = expected;
+    assert.deepEqual(rest, expected);
+    assert.deepEqual(highContrast, { light, dark }[variant]);
+    for (const id of [rest, rest.light, highContrast].flatMap(iconIds)) {
+      assert.ok(iconDefinitions[id], `${id} is undefined`);
+      assert.deepEqual(iconDefinitions[id], allDefinitions[id]);
+    }
+  }
+});
+
+test("package.json registers every theme file", () => {
+  const registered = manifest.contributes.iconThemes.map((t) => resolve(dirname(paths.dist), t.path));
+  assert.deepEqual(registered, Object.values(paths.themeFiles).map((f) => resolve(f)));
 });
 
 test("file names match exactly, including case, for Linux", () => {

@@ -14,6 +14,15 @@ Visual Studio 2026's file icons, for Visual Studio Code.
 2. Open the Command Palette and run **Preferences: File Icon Theme**.
 3. Choose **Studio Icons**.
 
+### High contrast themes
+
+VS Code uses the same icons for its dark and light high contrast themes, so **Studio Icons** gives them medium colors that are readable on both black and white. For stronger contrast, choose the version that matches your color theme:
+
+- **Studio Icons (High Contrast Dark)** has bright icons for black backgrounds.
+- **Studio Icons (High Contrast Light)** has dark icons for white backgrounds.
+
+VS Code doesn't switch between these two for you, so change your icon theme if you change from one high contrast theme to the other. In regular light and dark themes, all three look the same.
+
 Requires VS Code 1.90 or later.
 
 If a file type is missing or has the wrong icon, [open an issue](https://github.com/jtlowe/studio-icons/issues). See the [changelog](CHANGELOG.md) for what's new.

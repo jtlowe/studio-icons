@@ -1,22 +1,49 @@
-# Studio Icons (Visual Studio Code Icon Theme)
-Featuring official icons from the [Visual Studio Image Library](https://msdn.microsoft.com/en-us/library/ms246582.aspx). These icons have been color optimized to work well for dark, light, and high contrast themes. I've tried to match Visual Studio's choice of icons as much as possible, and using other library icons for some files that would otherwise use the default file icon. I welcome any feedback or suggestions.
+# Studio Icons
 
-## Icon Sample
-![Preview](https://raw.githubusercontent.com/jtlowe/vscode-icon-theme/master/images/theme-samples.png?v=3)
+A Visual Studio Code file icon theme that uses icons from the [Visual Studio 2026 Image Library](https://www.microsoft.com/en-us/download/details.aspx?id=35825), matched to the file types Visual Studio assigns them to. File types the library doesn't cover, such as archives, PDF, Rust, Go, Lua, and Dart, have original icons drawn in a similar style.
 
-## Preview
-![Preview](https://raw.githubusercontent.com/jtlowe/vscode-icon-theme/master/images/theme-screenshot.png?v=3)
+One theme covers light, dark, and high contrast. The icons switch with your color theme.
 
-## Build
+![Studio Icons in the light, dark, and both high contrast themes](images/preview.png)
 
-Uses Yarn package manager and Gulp for build tasks. Current workflow:
+This extension is not made or endorsed by Microsoft.
 
-1. Add .svg icon file to /src/svg/
-2. Add the icon info to /src/icon-settings.json
-3. Run ``gulp`` on the command line to run default task.
+## Use it
 
-## Thanks
+Run **Preferences: File Icon Theme** from the Command Palette and choose **Studio Icons**.
 
-Thanks to the Microsoft team for their excellent icon set!
+## Develop
 
-Thanks to Philipp Kief for the much appreciated [Material Icon Theme](https://github.com/PKief/vscode-extension-material-icon-theme)! Used this as a great starting point for mapping icons to extensions/filenames.
+Requires Node.js 24. The extension has no runtime code; the scripts generate a theme file and recolored SVGs into `dist/`.
+
+| Command | What it does |
+|---|---|
+| `npm run check` | Type-checks, builds, and tests |
+| `npm run preview` | Writes `dist/gallery.html` with every icon in every theme |
+| `npm run package` | Creates the `.vsix` |
+
+### Where things are
+
+| Path | Contents |
+|---|---|
+| `src/mappings/overrides.ts` | Our mappings. **Most changes go here.** |
+| `src/mappings/visual-studio.json` | Visual Studio's own mappings. Generated; don't edit. |
+| `src/palette.ts` | The dark color for each source color |
+| `icons/original/` | Icons drawn for this project |
+| `icons/microsoft/` | Library icons the theme uses |
+
+### Add a file type
+
+1. Add the extension or file name to a rule in `src/mappings/overrides.ts`.
+2. If it needs a new library icon, copy the SVG into `icons/microsoft/`. Put original artwork in `icons/original/`.
+3. Run `npm run check`. It fails on conflicts, missing artwork, and colors with no dark version.
+
+### Update to a new Visual Studio release
+
+Export Visual Studio's extension-to-moniker map as JSON, download the matching Image Library, then run:
+
+```
+npm run import -- <map.json> <library images folder>
+```
+
+This refreshes the mappings and copies only the icons in use.

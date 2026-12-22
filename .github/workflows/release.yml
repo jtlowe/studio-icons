@@ -1,0 +1,23 @@
+# Publishes to the Marketplace when a version tag (v2.0.0) is pushed.
+# Needs a Trusted Publishing policy for this repository on the publisher management page:
+# https://code.visualstudio.com/api/working-with-extensions/publishing-extension
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Check that the tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run check
+      - run: npx vsce publish --oidc --no-dependencies

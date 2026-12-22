@@ -1,45 +1,60 @@
 {
-	"name": "vscode-icon-theme",
-	"displayName": "Studio Icons",
-	"description": "Featuring official icons from the Visual Studio Image Library. Optimized to work well for dark, light, and high contrast themes.",
-	"version": "1.6.6",
-	"publisher": "jtlowe",
-	"license": "SEE LICENSE IN LICENSE.md",
-	"engines": {
-		"vscode": "^1.5.0"
-	},
-	"categories": [
-		"Themes"
-	],
-	"contributes": {
-		"iconThemes": [
-			{
-				"id": "vscode-icon-theme",
-				"label": "Studio Icons",
-				"path": "fileicons/studio-icons.json"
-			}
-		]
-	},
-	"keywords": [
-		"icons",
-		"theme",
-		"icon-theme",
-		"customization"
-	],
-	"homepage": "https://github.com/jtlowe/studio-icons/blob/master/README.md",
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/jtlowe/studio-icons.git"
-	},
-	"bugs": {
-		"url": "https://github.com/jtlowe/studio-icons/issues"
-	},
-	"icon": "images/logo.png",
-	"galleryBanner": {
-		"color": "#e0e0e0",
-		"theme": "light"
-	},
-	"dependencies": {
-		"gulp": "^3.9.1"
-	}
+  "name": "vscode-icon-theme",
+  "displayName": "Studio Icons",
+  "description": "File icons from the Visual Studio 2026 Image Library, tuned for light, dark, and high contrast themes.",
+  "version": "2.0.0",
+  "publisher": "jtlowe",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "type": "module",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "icons",
+    "theme",
+    "icon-theme",
+    "visual studio",
+    "file icons"
+  ],
+  "icon": "images/logo.png",
+  "galleryBanner": {
+    "color": "#e0e0e0",
+    "theme": "light"
+  },
+  "homepage": "https://github.com/jtlowe/studio-icons#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jtlowe/studio-icons.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jtlowe/studio-icons/issues"
+  },
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "vscode-icon-theme",
+        "label": "Studio Icons",
+        "path": "./dist/studio-icons-icon-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "preview": "node scripts/preview.ts",
+    "import": "node scripts/import-visual-studio.ts",
+    "typecheck": "tsc",
+    "test": "node --test test/*.test.ts",
+    "check": "npm run typecheck && npm run build && npm test",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@vscode/vsce": "^4.1.1",
+    "svgo": "^4.1.0",
+    "typescript": "^7.1.2"
+  }
 }

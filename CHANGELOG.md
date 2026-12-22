@@ -1,3 +1,13 @@
+## 2.0.0 (unreleased)
+  - Change: All icons now come from the Visual Studio 2026 Image Library.
+  - Change: File types follow the icons Visual Studio 2026 assigns them, with a short list of exceptions.
+  - Feature: Original icons for archives, PDF, Pug, Rust, Go, Lua, Dart, Adobe, and Visio files, and solution filters.
+  - Feature: Icons for many more file types, including .mjs, .cjs, .yml, .slnx, .vue, .xaml, and Docker files.
+  - Feature: Files without a known extension now get an icon from their language.
+  - Fix: High contrast icons are now visible in the light high contrast theme.
+  - Change: Requires VS Code 1.90 or later.
+  - Internal: Rewrote the build in TypeScript with no runtime dependencies, and added tests.
+
 ## 1.6.6 (March 11, 2020)
   - Feature: Adding .csx file extension to CS icon. Thanks [@AdrianWilczynski](https://github.com/AdrianWilczynski)! 
   - Feature: Adding .razor file extension to Parameter icon. Thanks [@AdrianWilczynski](https://github.com/AdrianWilczynski)! 

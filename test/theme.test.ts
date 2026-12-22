@@ -42,7 +42,8 @@ test("file names match exactly, including case, for Linux", () => {
 });
 
 test("no unused library artwork is kept in the repository", () => {
-  const used = new Set(usedIcons.map((n) => `${n}.svg`));
+  const originals = new Set(readdirSync(paths.originalIcons));
+  const used = new Set(usedIcons.map((n) => `${n}.svg`).filter((f) => !originals.has(f)));
   assert.deepEqual(readdirSync(paths.microsoftIcons).filter((f) => !used.has(f)), []);
 });
 

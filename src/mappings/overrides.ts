@@ -180,7 +180,7 @@ export const folders = {
   defaults: {
     file: "Document",
     folder: "FolderClosed",
-    folderExpanded: "FolderOpened",
+    folderExpanded: "FolderOpened", // our own drawing; the library's looks the same as FolderClosed
     rootFolder: "SpecialFolderClosed",
     rootFolderExpanded: "SpecialFolderOpened",
   },

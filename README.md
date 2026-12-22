@@ -32,7 +32,7 @@ Requires Node.js 24. The extension has no runtime code; the scripts generate a t
 | `src/mappings/visual-studio.json` | Visual Studio's own mappings. Generated; don't edit. |
 | `src/palette.ts` | Dark colors, calculated the way Visual Studio does, and high contrast colors |
 | `src/custom-colors.ts` | Colors for specific icons that should differ from the calculated ones |
-| `icons/original/` | Icons drawn for this project |
+| `icons/original/` | Icons drawn for this project, plus `RustConfig.svg`, adapted from the Rust logo |
 | `icons/microsoft/` | Library icons the theme uses |
 
 ### Add a file type

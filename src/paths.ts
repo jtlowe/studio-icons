@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 const at = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 
 export const paths = {
+  root: at(""),
   originalIcons: at("icons/original"),
   microsoftIcons: at("icons/microsoft"),
   visualStudioMap: at("src/mappings/visual-studio.json"),
@@ -15,4 +16,5 @@ export const paths = {
     light: at("dist/studio-icons-hc-light-icon-theme.json"),
   },
   gallery: at("dist/gallery.html"),
+  comparison: at("dist/comparison.html"),
 };

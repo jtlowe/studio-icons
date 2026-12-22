@@ -43,6 +43,7 @@ npm run check
 | `npm run check` | Type-checks, builds, and tests |
 | `npm run build` | Generates `dist/` |
 | `npm run preview` | Writes `dist/gallery.html`, which shows every icon in every theme. Build first. |
+| `npm run compare` | Writes `dist/comparison.html`, which shows the 1.6.6 and current icons side by side. Needs the full git history. |
 | `npm run package` | Builds and creates the `.vsix` |
 
 ### Add or change an icon

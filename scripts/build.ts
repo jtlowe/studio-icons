@@ -5,7 +5,8 @@ import { paths } from "../src/paths.ts";
 import { optimizeIcon, recolor } from "../src/svg.ts";
 import { buildTheme, iconId, iconSource, usedIcons } from "../src/theme.ts";
 
-rmSync(paths.dist, { recursive: true, force: true });
+// Only the icons are cleared, so the gallery and comparison pages in dist/ are kept.
+rmSync(paths.distIcons, { recursive: true, force: true });
 mkdirSync(paths.distIcons, { recursive: true });
 
 const errors: string[] = [];

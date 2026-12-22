@@ -1,3 +1,5 @@
+import type { IconColors } from "./custom-colors.ts";
+
 /** Theme variants. VS Code uses one icon set for both of its high contrast themes. */
 export const variants = ["light", "dark", "contrast"] as const;
 export type Variant = (typeof variants)[number];
@@ -89,8 +91,11 @@ function balance(hex: string): string {
   return format(adjusted.map(toSrgb) as Rgb);
 }
 
-export function themeColor(source: string, variant: Variant): string {
-  const hex = source.toUpperCase();
+/** An icon color in a theme: a custom color if there is one, otherwise calculated. */
+export function themeColor(source: string, variant: Variant, custom: IconColors = {}): string {
+  const override = custom[source.toUpperCase()];
+  if (override?.[variant]) return override[variant];
+  const hex = override?.light ?? source.toUpperCase();
   if (variant === "light") return hex;
   if (variant === "dark") return format(fromHsl(invertLightness(toHsl(parse(hex)))));
   return hex === "#FFFFFF" ? hex : balance(hex);

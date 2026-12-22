@@ -1,4 +1,5 @@
 import { optimize } from "svgo";
+import { customColors } from "./custom-colors.ts";
 import { themeColor, type Variant } from "./palette.ts";
 
 const NAMED: Record<string, string> = { white: "#FFFFFF", black: "#000000" };
@@ -12,12 +13,18 @@ export function colorsOf(svg: string): Set<string> {
   return new Set([...visible.matchAll(PAINT)].map((m) => normalize(m[2]!)).filter((c) => c !== "NONE"));
 }
 
+/** Shrinks an icon. Colors keep their source values so `recolor` can still find them. */
+export const optimizeIcon = (svg: string): string =>
+  optimize(svg, {
+    multipass: true,
+    plugins: [{ name: "preset-default", params: { overrides: { convertColors: false } } }],
+  }).data;
+
 export function recolor(svg: string, variant: Variant, name = "icon"): string {
-  const themed = svg.replace(PAINT, (whole, attribute: string, value: string) => {
+  return svg.replace(PAINT, (whole, attribute: string, value: string) => {
     if (value === "none") return whole;
     const color = normalize(value);
     if (!/^#[0-9A-F]{6}$/.test(color)) throw new Error(`${name}: unsupported ${attribute} "${value}"`);
-    return `${attribute}="${themeColor(color, variant)}"`;
+    return `${attribute}="${themeColor(color, variant, customColors[name])}"`;
   });
-  return optimize(themed, { multipass: true }).data;
 }

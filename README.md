@@ -2,7 +2,7 @@
 
 Visual Studio 2026's file icons, for Visual Studio Code.
 
-![The Explorer with Studio Icons in the light, dark, high contrast dark, and high contrast light themes](images/preview.png)
+![The Explorer in the light, dark, high contrast dark, and high contrast light themes, using the matching version of Studio Icons in each high contrast theme](images/preview.png)
 
 - **Familiar icons.** Files get the icon Visual Studio 2026 gives them, with artwork from Microsoft's [Visual Studio Image Library](https://www.microsoft.com/en-us/download/details.aspx?id=35825).
 - **More file types.** Where Visual Studio has no icon, the theme uses a fitting one from the library or an original drawn in the same style. Original icons cover Go, Lua, Dart, Helm, PDF, archives, and more.

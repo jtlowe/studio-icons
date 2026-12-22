@@ -1,9 +1,10 @@
 ## 2.0.0 (unreleased)
   - Change: All icons now come from the Visual Studio 2026 Image Library.
-  - Change: File types follow the icons Visual Studio 2026 assigns them, with a short list of exceptions.
-  - Feature: Original icons for archives, PDF, Pug, Rust, Go, Lua, Dart, Adobe, and Visio files, and solution filters.
-  - Feature: Icons for many more file types, including .mjs, .cjs, .yml, .slnx, .vue, .xaml, and Docker files.
-  - Feature: Library icons for about 65 more kinds of file and folder, including Azure, GitHub, Copilot, MCP, 3D, shader, report, and test files.
+  - Change: Files use the icon Visual Studio 2026 gives them. Other icons only fill in where it has none. Some special file names, such as package.json, now show the icon for their extension.
+  - Change: Dark colors are calculated the same way Visual Studio does it.
+  - Feature: Original icons for archives, PDF, Rust, Go, Lua, Dart, Adobe, and Visio files, and solution filters.
+  - Feature: Icons for many more file types, including .mjs, .cjs, .yml, .slnx, .vue, .xaml, and Dockerfile.
+  - Feature: Library icons for many types Visual Studio does not register, including shader, 3D, report, log, patch, Bicep, and package files.
   - Feature: Files without a known extension now get an icon from their language.
   - Fix: High contrast icons are now visible in the light high contrast theme.
   - Change: Requires VS Code 1.90 or later.

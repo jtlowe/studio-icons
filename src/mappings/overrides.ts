@@ -1,27 +1,20 @@
 /**
  * Studio Icons' own choices, layered on top of visual-studio.json.
- * A rule that replaces a Visual Studio mapping must say why in `reason`.
+ * Visual Studio's choice always wins: rules only cover files it does not register or shows as
+ * a blank document. The tests enforce this.
  */
 export interface Rule {
   icon: string;
   extensions?: string[];
   fileNames?: string[];
   languageIds?: string[];
-  reason?: string;
 }
 
 const words = (text: string) => text.trim().split(/\s+/);
 
 export const overrides: Rule[] = [
-  // Replacing Visual Studio's choice
-  { icon: "ArchiveFile", extensions: words("zip 7z rar tar gz cab ace"), reason: "Visual Studio shows a blank document" },
-  { icon: "PugFile", extensions: words("pug jade"), languageIds: ["jade"], reason: "Visual Studio shows a generic web file" },
-  { icon: "MasterPage", extensions: ["master"], reason: "The library has a dedicated icon" },
-  { icon: "Table", extensions: ["csv"], reason: "Plain data, not an Excel file" },
-  { icon: "DatabaseFile", extensions: ["mdf"], reason: "SQL Server database, shown as a CD" },
-  { icon: "VisualStudioSettingsFile", extensions: ["vstemplate"], reason: "Shown as a performance wizard" },
-  { icon: "ConfigurationFile", extensions: ["csdef"], reason: "Azure service definition, not C#" },
-  { icon: "CPPProjectNode", extensions: ["vcproj"], reason: "Project, not a source file" },
+  // Visual Studio registers these, but only with a blank document
+  { icon: "ArchiveFile", extensions: words("zip 7z rar tar gz cab ace") },
 
   // File types Visual Studio does not register
   { icon: "ArchiveFile", extensions: words("xz bz2 bzip2 tgz zst txz tbz2 lz4 lzma br") },
@@ -33,7 +26,7 @@ export const overrides: Rule[] = [
   { icon: "RustFile", extensions: words("rs rlib"), fileNames: words("cargo.toml cargo.lock"), languageIds: ["rust"] },
   { icon: "GoFile", extensions: ["go"], fileNames: words("go.mod go.sum go.work"), languageIds: ["go"] },
   { icon: "LuaFile", extensions: ["lua"], languageIds: ["lua"] },
-  { icon: "DartFile", extensions: ["dart"], fileNames: words("pubspec.yaml pubspec.lock"), languageIds: ["dart"] },
+  { icon: "DartFile", extensions: ["dart"], fileNames: ["pubspec.lock"], languageIds: ["dart"] },
   { icon: "Sound", extensions: words("aac mp3 flac m4a wma aiff wav opus oga mid midi") },
   { icon: "Media", extensions: words("flv f4v vob ogg gifv qt yuv rm rmvb mp2 mpv m2v") },
   {
@@ -53,16 +46,11 @@ export const overrides: Rule[] = [
   { icon: "JSCoffeeScript", extensions: ["coffee"], languageIds: ["coffeescript"] },
   { icon: "JSScript", extensions: words("ejs esx jsm es6"), languageIds: ["javascript"] },
   { icon: "JSXScript", languageIds: ["javascriptreact"] },
-  {
-    icon: "TSFileNode",
-    extensions: ["d.ts"],
-    fileNames: words("tsconfig.json tslint.json"),
-    languageIds: words("typescript typescriptreact"),
-  },
+  { icon: "TSFileNode", languageIds: words("typescript typescriptreact") },
   {
     icon: "JSONScript",
     extensions: words("graphql gql jsonc json5 jsonl ndjson geojson har map"),
-    fileNames: words(".jscsrc .jshintrc .babelrc appsettings.json global.json launchsettings.json"),
+    fileNames: words(".jscsrc .jshintrc .babelrc"),
     languageIds: words("json jsonc jsonl"),
   },
   { icon: "SASSStyleSheet", extensions: ["sass"], languageIds: words("sass scss") },
@@ -74,28 +62,24 @@ export const overrides: Rule[] = [
   { icon: "PowerShellModule", extensions: words("psm1 psd1") },
   { icon: "PowerShellProject", extensions: ["pssproj"] },
   { icon: "MakeFile", extensions: words("make mk nmake"), fileNames: words("makefile gnumakefile make mak"), languageIds: ["makefile"] },
-  { icon: "CMakeTargets", extensions: ["cmake"], fileNames: words("cmakelists.txt cmakecache.txt cmakepresets.json cmakeuserpresets.json"), languageIds: ["cmake"] },
+  { icon: "CMakeTargets", extensions: ["cmake"], languageIds: ["cmake"] },
   { icon: "ConfigurationFile", extensions: ["conf"] },
   { icon: "EditorConfigFile", extensions: ["globalconfig"], fileNames: [".editorconfig"] },
   {
     icon: "SettingsFile",
     extensions: words("toml dlc"),
-    fileNames: words(".jshintignore .buildignore procfile dub.sdl .env"),
+    fileNames: words(".jshintignore .buildignore procfile .env"),
     languageIds: words("ini properties"),
   },
-  { icon: "Property", extensions: words("properties prop"), fileNames: ["directory.build.props"] },
-  { icon: "TargetFile", fileNames: ["directory.build.targets"] },
+  { icon: "Property", extensions: words("properties prop") },
   { icon: "VisualStudioSettingsFile", extensions: words("suo vscodeignore vsconfig") },
-  { icon: "NuGet", extensions: words("nupkg snupkg nuspec"), fileNames: words("nuget.config directory.packages.props packages.config packages.lock.json") },
-  { icon: "NPM", fileNames: words("package-lock.json npm-shrinkwrap.json .npmrc .npmignore") },
-  { icon: "NodejsProject", fileNames: ["package.json"] },
-  { icon: "Bower", fileNames: ["bower.json"] },
-  { icon: "NextDocument", fileNames: words("web.debug.config web.release.config") },
+  { icon: "NuGet", extensions: words("nupkg snupkg nuspec") },
+  { icon: "NPM", fileNames: words(".npmrc .npmignore") },
   { icon: "Key", extensions: words("key pem pub asc ppk gpg jks keystore") },
   {
     icon: "Certificate",
     extensions: words("cert crt der p12 p7b p7c"),
-    fileNames: words("license license.md license.md.rendered license.txt licence licence.md copying"),
+    fileNames: words("license license.md.rendered licence copying"),
   },
   { icon: "VirtualMachine", extensions: words("vdi vbox vbox-prev vhd vhdx vmdk ova ovf qcow2") },
   { icon: "Database", languageIds: ["sql"] },
@@ -111,21 +95,17 @@ export const overrides: Rule[] = [
   { icon: "YamlFile", languageIds: words("yaml dockercompose") },
   { icon: "WebURL", extensions: ["url"] },
   { icon: "Extension", extensions: ["vsix"] },
-  { icon: "Android", extensions: words("apk aab"), fileNames: ["androidmanifest.xml"] },
+  { icon: "Android", extensions: words("apk aab") },
   { icon: "Git", fileNames: words(".gitignore .gitconfig .gitattributes .gitmodules .gitkeep .git-blame-ignore-revs"), languageIds: words("ignore git-commit git-rebase") },
   {
     icon: "Docker",
     extensions: words("dockerfile dcproj"),
-    fileNames: words(
-      "dockerfile containerfile .dockerignore docker-compose.yml docker-compose.yaml compose.yml compose.yaml",
-    ),
+    fileNames: words("dockerfile containerfile .dockerignore"),
     languageIds: ["dockerfile"],
   },
 
   // Library icons that name the file type directly. Visual Studio registers no extension for
   // them, because it assigns them by project type or uses them only inside its designers.
-  { icon: "CSAssembyInfoFile", fileNames: ["assemblyinfo.cs"] }, // the library's own spelling
-  { icon: "VBAssemblyInfoFile", fileNames: ["assemblyinfo.vb"] },
   { icon: "AssemblyInfoFile", fileNames: ["assemblyinfo.fs"] },
   { icon: "CPPProjectFilterFile", extensions: ["vcxproj.filters"] },
   { icon: "WindowsApplicationPackagingProject", extensions: ["wapproj"] },
@@ -180,16 +160,8 @@ export const overrides: Rule[] = [
   { icon: "CD", extensions: ["iso"] },
   { icon: "OfficeOutlook2013", extensions: words("pst ost oft") },
   { icon: "EditNotebook", extensions: words("ipynb dib") },
-  { icon: "AzureResourceGroup", extensions: words("bicep bicepparam deployproj"), fileNames: ["azuredeploy.json"], languageIds: words("bicep bicep-params") },
-  { icon: "AzureFunctionsApp", fileNames: words("host.json local.settings.json function.json") },
-  { icon: "AzureStaticApps", fileNames: ["staticwebapp.config.json"] },
-  { icon: "AzureDevOps", fileNames: words("azure-pipelines.yml azure-pipelines.yaml") },
-  { icon: "AspireApplication", fileNames: ["apphost.cs"] },
-  { icon: "WebAPI", fileNames: words("openapi.json openapi.yaml openapi.yml swagger.json swagger.yaml swagger.yml") },
-  { icon: "GitHub", fileNames: words("codeowners dependabot.yml funding.yml") },
-  { icon: "GitHubCopilot", extensions: words("prompt.md instructions.md agent.md chatmode.md"), fileNames: ["copilot-instructions.md"] },
-  { icon: "MCP", fileNames: words("mcp.json .mcp.json") },
-  { icon: "TaskRunner", fileNames: words("tasks.json gulpfile.js gruntfile.js") },
+  { icon: "AzureResourceGroup", extensions: words("bicep bicepparam deployproj"), languageIds: words("bicep bicep-params") },
+  { icon: "GitHub", fileNames: ["codeowners"] },
 
   // Languages, for files whose name and extension are not mapped
   { icon: "CSFileNode", languageIds: ["csharp"] },
@@ -218,9 +190,6 @@ export const folders = {
     { names: ["packages"], closed: "PackageFolderClosed", open: "PackageFolderOpened" },
     { names: ["web references"], closed: "WebReferenceFolder", open: "WebReferenceFolder" },
     { names: ["connected services", "service references"], closed: "ConnectedServices", open: "ConnectedServices" },
-    { names: words("docs documents documentation"), closed: "DocumentsFolder", open: "DocumentsFolder" },
-    { names: words("samples examples"), closed: "SamplesFolder", open: "SamplesFolder" },
-    { names: words("test tests"), closed: "TestSuite", open: "TestSuite" },
     // The library has no closed web folder; its other open and closed folders are identical.
     { names: ["wwwroot"], closed: "WebFolderOpened", open: "WebFolderOpened" },
   ],

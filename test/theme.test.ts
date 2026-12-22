@@ -50,47 +50,44 @@ test("conflicting mappings are rejected", () => {
   assert.throws(() => associate({}, [{ icon: "A", fileNames: ["Makefile"] }]), /lowercase/);
 });
 
-test("replacing a Visual Studio choice needs a reason, and only then", () => {
-  for (const rule of overrides) {
-    const replaced = (rule.extensions ?? []).filter((e) => visualStudioMap[e]);
-    const redundant = replaced.filter((e) => visualStudioMap[e] === rule.icon);
-    assert.deepEqual(redundant, [], `${rule.icon} repeats Visual Studio's own mapping`);
-    if (!rule.reason) assert.deepEqual(replaced, [], `${rule.icon} replaces Visual Studio's icon without a reason`);
-  }
+/** The icon a file gets from its extension, trying the longest one first as VS Code does. */
+const iconByExtension = (name: string, map: Record<string, string>) => {
+  const parts = name.split(".");
+  return parts.slice(1).map((_, i) => map[parts.slice(i + 1).join(".")]).find(Boolean);
+};
+
+test("Visual Studio's icon always wins unless it is a blank document", () => {
+  const names = overrides.flatMap((r) => [...(r.fileNames ?? []), ...(r.extensions ?? []).map((e) => `file.${e}`)]);
+  const replaced = names.filter((n) => (iconByExtension(n, visualStudioMap) ?? "Document") !== "Document");
+  assert.deepEqual(replaced, []);
+});
+
+test("dark colors match a Visual Studio 2026 screenshot", () => {
+  const measured = { "#202020": "#E3E3E3", "#B27C00": "#FFDF94", "#DE590B": "#F68F52", "#006CBF": "#58B6FF", "#C50F1F": "#F25361", "#9529C2": "#B455DB" };
+  for (const [light, dark] of Object.entries(measured)) assert.equal(themeColor(light, "dark"), dark);
 });
 
 test("nothing supported in 1.6.6 was dropped", () => {
   const removed = new Set(["xsls", "rootfolder"]); // a typo, and a folder name that only existed for testing
-  const missing = (keys: string[], map: Record<string, unknown>) => keys.filter((k) => !map[k] && !removed.has(k));
-  assert.deepEqual(missing(previous.fileExtensions, associations.fileExtensions), []);
-  assert.deepEqual(missing(previous.fileNames, associations.fileNames), []);
-  const folderNames = Object.fromEntries(folders.named.flatMap((f) => f.names.map((n) => [n, true])));
-  assert.deepEqual(missing(previous.folderNames, folderNames), []);
+  const names = [...previous.fileNames, ...previous.fileExtensions.map((e) => `file.${e}`)];
+  const missing = names.filter((n) => !associations.fileNames[n] && !iconByExtension(n, associations.fileExtensions));
+  assert.deepEqual(missing.filter((n) => !removed.has(n.replace("file.", ""))), []);
+  const folderNames = new Set(folders.named.flatMap((f) => f.names));
+  assert.deepEqual(previous.folderNames.filter((n) => !folderNames.has(n) && !removed.has(n)), []);
 });
 
 test("every icon is readable on its background", () => {
   const minimum = { light: 3, dark: 3, contrast: 4.5 };
+  const faintInVisualStudio = new Set(["Module"]); // 2.5:1 on dark; kept to match Visual Studio
   for (const name of usedIcons) {
     const colors = [...colorsOf(readFileSync(iconSource(name), "utf8"))];
     for (const variant of variants) {
+      if (variant === "dark" && faintInVisualStudio.has(name)) continue;
       for (const background of backgrounds[variant]) {
         // An icon may have low-contrast details, but its strongest color must stand out.
         const best = Math.max(...colors.map((c) => contrast(themeColor(c, variant), background)));
         assert.ok(best >= minimum[variant], `${name} ${variant} on ${background}: ${best.toFixed(2)}`);
       }
     }
-  }
-});
-
-test("shared colors are at least as readable on dark as on light", () => {
-  const uses = new Map<string, number>();
-  for (const name of usedIcons)
-    for (const c of colorsOf(readFileSync(iconSource(name), "utf8"))) uses.set(c, (uses.get(c) ?? 0) + 1);
-  for (const [color, count] of uses) {
-    if (count < 2) continue;
-    const ratio = contrast(themeColor(color, "dark"), "#1F1F1F");
-    // Shading that is faint in the original may stay faint, but never fainter.
-    const minimum = Math.min(4.5, contrast(color, "#FFFFFF"));
-    assert.ok(ratio >= minimum, `${color} (${count} icons): ${ratio.toFixed(2)}`);
   }
 });

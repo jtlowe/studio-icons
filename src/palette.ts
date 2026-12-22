@@ -9,64 +9,6 @@ export const backgrounds: Record<Variant, string[]> = {
   contrast: ["#000000", "#FFFFFF"],
 };
 
-/**
- * Source color -> dark theme color. The library only ships light artwork, so every
- * color used by an icon must be listed here (grays are handled by `darkGray`).
- * Accents carry over the hand-tuned dark colors from Studio Icons 1.x.
- */
-export const darkColors: Record<string, string> = {
-  "#202020": "#C5C5C5", // outlines
-  "#006CBF": "#40A9F0", // blue
-  "#B27C00": "#DCB67A", // folder amber
-  "#11910D": "#87CF84", // C# green
-  "#159195": "#4CC2C4", // teal
-  "#C50F1F": "#F1707B", // red
-  "#3487C7": "#6FB3E8", // database blue
-  "#5C2E91": "#C08BE8", // F# purple
-  "#DE590B": "#FA7B41", // script orange
-  "#A33FB1": "#CF69C8", // C++ purple
-  "#9529C2": "#D294E2", // Visual Studio purple
-  "#8661C5": "#B394E8", // module purple
-  "#E43BA6": "#FF80BF", // Sass pink
-  // Brand colors
-  "#217346": "#9AE2BA", // Excel
-  "#2B579A": "#769DD9", // Word
-  "#D24726": "#DD6145", // PowerPoint
-  "#A4373A": "#D95356", // Access
-  "#31752F": "#88E8B2", // Project
-  "#F05133": "#F05133", // Git
-  "#5FA04E": "#7FC06E", // Node.js
-  "#0091E2": "#3FB0F2", // Docker
-  "#5AC5C5": "#5AC5C5", // gRPC
-  "#244B5A": "#7FB2C4", // gRPC
-  "#CC0000": "#F1707B", // CMake
-  "#73D216": "#73D216", // CMake
-  "#3465A4": "#6FA3E8", // CMake
-  "#34A853": "#5CC57A", // Android
-  "#00ACEE": "#3FBDF2", // Bower
-  "#FFCC2F": "#FFCC2F", // Bower
-  "#EF5734": "#EF5734", // Bower
-  "#543729": "#A9805F", // Bower
-  "#2BAF2B": "#4CC04C", // Bower
-  "#004880": "#5BA8E0", // NuGet
-  "#0072C6": "#5AA8E8", // Outlook
-  "#0078D4": "#3F9FEF", // Azure
-  "#005BA1": "#2B83D0", // Azure
-  "#5EA0EF": "#8CBDF5", // Azure
-  "#1490DF": "#3FA9EC", // Azure
-  "#FEA11B": "#FEA11B", // Azure Functions
-  "#2FA2C8": "#2FA2C8", // Azure resource group
-  "#32BEDD": "#32BEDD",
-  "#32D4F5": "#32D4F5",
-  "#50E6FF": "#50E6FF",
-  "#9CEBFF": "#9CEBFF",
-  "#7C52AB": "#9A72C8", // Aspire
-  "#9A70C9": "#B08ADB",
-  "#B88EE7": "#C6A2EE",
-  "#CCA2EB": "#D6B4F0",
-  "#E0B6F5": "#E6C6F8",
-};
-
 type Rgb = [number, number, number];
 
 const parse = (hex: string): Rgb => {
@@ -89,11 +31,46 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** Flips a gray so dark outlines become light and white knockouts become the background. */
-function darkGray(level: number): string {
-  const t = Math.min(1, Math.max(0, (level - 0x20) / (0xff - 0x20)));
-  const c = 0xc5 + t * (0x1f - 0xc5);
-  return format([c, c, c]);
+type Hsl = [hue: number, saturation: number, lightness: number];
+
+function toHsl(rgb: Rgb): Hsl {
+  const [r, g, b] = rgb.map((c) => c / 255) as Rgb;
+  const max = Math.max(r, g, b);
+  const range = max - Math.min(r, g, b);
+  const lightness = max - range / 2;
+  if (range === 0) return [0, 0, lightness];
+  const sector = max === r ? ((g - b) / range + 6) % 6 : max === g ? (b - r) / range + 2 : (r - g) / range + 4;
+  return [sector * 60, range / (1 - Math.abs(2 * lightness - 1)), lightness];
+}
+
+function fromHsl([hue, saturation, lightness]: Hsl): Rgb {
+  const amplitude = saturation * Math.min(lightness, 1 - lightness);
+  const channel = (n: number) => {
+    const k = (n + hue / 30) % 12;
+    return 255 * (lightness - amplitude * Math.max(-1, Math.min(k - 3, 9 - k, 1)));
+  };
+  return [channel(0), channel(8), channel(4)];
+}
+
+/** Lightness of Visual Studio's dark tool windows, #282828. */
+const VS_DARK = 0x28 / 0xff;
+
+/**
+ * Visual Studio ships only light icons and works out the dark ones when it draws them. This
+ * is the same calculation: it inverts lightness but keeps the hue, inverting ambers
+ * (hue near 37) less so folders stay warm. Checked against a Visual Studio 2026 screenshot.
+ */
+function invertLightness([hue, saturation, lightness]: Hsl): Hsl {
+  const nearWhite = 82 / 85;
+  if (lightness >= nearWhite) return [hue, saturation, (VS_DARK * (1 - lightness)) / (1 - nearWhite)];
+  const unsaturated = Math.min(1, Math.max(0, (0.3 - saturation) / 0.1));
+  const notAmber = Math.max(Math.min(1, Math.abs(hue - 37) / 20), unsaturated);
+  const middle = (((VS_DARK - 1) * 0.66) / nearWhite + 1) * notAmber + 0.66 * (1 - notAmber);
+  const inverted =
+    lightness < 0.66
+      ? ((middle - 1) / 0.66) * lightness + 1
+      : ((middle - VS_DARK) / (0.66 - nearWhite)) * (lightness - nearWhite) + VS_DARK;
+  return [hue, saturation, inverted];
 }
 
 /** The luminance with equal contrast (about 4.6:1) against black and white. */
@@ -115,10 +92,6 @@ function balance(hex: string): string {
 export function themeColor(source: string, variant: Variant): string {
   const hex = source.toUpperCase();
   if (variant === "light") return hex;
-  const [r, g, b] = parse(hex);
-  const gray = r === g && g === b;
-  if (variant === "contrast") return hex === "#FFFFFF" ? hex : balance(hex);
-  const mapped = darkColors[hex] ?? (gray ? darkGray(r) : undefined);
-  if (!mapped) throw new Error(`No dark color for ${hex}. Add it to darkColors in src/palette.ts.`);
-  return mapped;
+  if (variant === "dark") return format(fromHsl(invertLightness(toHsl(parse(hex)))));
+  return hex === "#FFFFFF" ? hex : balance(hex);
 }

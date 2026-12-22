@@ -1,6 +1,6 @@
 # License
 
-This project contains material under two sets of terms.
+This project contains material under four sets of terms.
 
 ## Microsoft icons
 
@@ -8,7 +8,19 @@ The files in `icons/microsoft/`, and the recolored copies built from them, come 
 
 Microsoft and Visual Studio are trademarks of the Microsoft group of companies. Other product names and logos belong to their owners.
 
+## Rust logo
+
+`icons/original/RustConfig.svg`, and the recolored copies built from it, are adapted from the [Rust logo](https://github.com/rust-lang/rust-artwork/tree/master/logo), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The logo was simplified and recolored. It is **not** covered by the MIT License below.
+
+The Rust logo and the Rust and Cargo names are trademarks. This project is not affiliated with or endorsed by the Rust project.
+
+## Studio Icons logo
+
+The Studio Icons logo (`images/logo.svg` and `images/logo.png`) is **not** covered by the MIT License below. Copyright (c) 2016-2026 Jordan T. Lowe. All rights reserved. You may not copy, modify, distribute, or use the logo, including in a fork or another extension, without written permission. If you publish a fork or another extension based on this project, replace the logo with your own.
+
 ## Everything else: MIT License
+
+The MIT License below covers the code and the original contributions to the other artwork in this project, including the rest of `icons/original/`. Some of that artwork follows the style and shapes of Microsoft's icons, such as the page and folder outlines. The MIT License grants no rights to Microsoft's designs, or to anyone's trademarks or logos.
 
 Copyright (c) 2016 Jordan T. Lowe
 

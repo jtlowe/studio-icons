@@ -49,6 +49,22 @@ export const darkColors: Record<string, string> = {
   "#543729": "#A9805F", // Bower
   "#2BAF2B": "#4CC04C", // Bower
   "#004880": "#5BA8E0", // NuGet
+  "#0072C6": "#5AA8E8", // Outlook
+  "#0078D4": "#3F9FEF", // Azure
+  "#005BA1": "#2B83D0", // Azure
+  "#5EA0EF": "#8CBDF5", // Azure
+  "#1490DF": "#3FA9EC", // Azure
+  "#FEA11B": "#FEA11B", // Azure Functions
+  "#2FA2C8": "#2FA2C8", // Azure resource group
+  "#32BEDD": "#32BEDD",
+  "#32D4F5": "#32D4F5",
+  "#50E6FF": "#50E6FF",
+  "#9CEBFF": "#9CEBFF",
+  "#7C52AB": "#9A72C8", // Aspire
+  "#9A70C9": "#B08ADB",
+  "#B88EE7": "#C6A2EE",
+  "#CCA2EB": "#D6B4F0",
+  "#E0B6F5": "#E6C6F8",
 };
 
 type Rgb = [number, number, number];

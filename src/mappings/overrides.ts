@@ -12,8 +12,8 @@ export interface Rule {
 
 const words = (text: string) => text.trim().split(/\s+/);
 
-/** File names that deliberately replace Visual Studio's icon: Helm charts, which it shows as plain YAML and JSON. */
-export const replacesVisualStudio = words("chart.yaml chart.yml values.yaml values.yml values.schema.json");
+/** File names that deliberately replace Visual Studio's icon: Helm charts, which it shows as plain YAML and JSON, and CMakeLists.txt, which it shows as plain text. */
+export const replacesVisualStudio = words("chart.yaml chart.yml values.yaml values.yml values.schema.json cmakelists.txt");
 
 export const overrides: Rule[] = [
   // Visual Studio registers these, but only with a blank document
@@ -73,7 +73,7 @@ export const overrides: Rule[] = [
   { icon: "PowerShellModule", extensions: words("psm1 psd1") },
   { icon: "PowerShellProject", extensions: ["pssproj"] },
   { icon: "MakeFile", extensions: words("make mk nmake"), fileNames: words("makefile gnumakefile make mak"), languageIds: ["makefile"] },
-  { icon: "CMakeTargets", extensions: ["cmake"], languageIds: ["cmake"] },
+  { icon: "CMakeTargets", extensions: ["cmake"], fileNames: ["cmakelists.txt"], languageIds: ["cmake"] },
   { icon: "ConfigurationFile", extensions: ["conf"] },
   { icon: "EditorConfigFile", extensions: ["globalconfig"], fileNames: [".editorconfig"] },
   {

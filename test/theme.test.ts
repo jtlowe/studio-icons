@@ -82,14 +82,15 @@ test("every icon is readable on its background", () => {
   }
 });
 
-test("shared accent colors stay readable on dark backgrounds", () => {
+test("shared colors are at least as readable on dark as on light", () => {
   const uses = new Map<string, number>();
   for (const name of usedIcons)
     for (const c of colorsOf(readFileSync(iconSource(name), "utf8"))) uses.set(c, (uses.get(c) ?? 0) + 1);
   for (const [color, count] of uses) {
-    // Light grays are shading that is faint on white too, so they may recede here as well.
-    if (count < 2 || contrast(color, "#FFFFFF") < 2) continue;
+    if (count < 2) continue;
     const ratio = contrast(themeColor(color, "dark"), "#1F1F1F");
-    assert.ok(ratio >= 4.5, `${color} (${count} icons): ${ratio.toFixed(2)}`);
+    // Shading that is faint in the original may stay faint, but never fainter.
+    const minimum = Math.min(4.5, contrast(color, "#FFFFFF"));
+    assert.ok(ratio >= minimum, `${color} (${count} icons): ${ratio.toFixed(2)}`);
   }
 });

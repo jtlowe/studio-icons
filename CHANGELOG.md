@@ -3,6 +3,7 @@
   - Change: File types follow the icons Visual Studio 2026 assigns them, with a short list of exceptions.
   - Feature: Original icons for archives, PDF, Pug, Rust, Go, Lua, Dart, Adobe, and Visio files, and solution filters.
   - Feature: Icons for many more file types, including .mjs, .cjs, .yml, .slnx, .vue, .xaml, and Docker files.
+  - Feature: Library icons for about 65 more kinds of file and folder, including Azure, GitHub, Copilot, MCP, 3D, shader, report, and test files.
   - Feature: Files without a known extension now get an icon from their language.
   - Fix: High contrast icons are now visible in the light high contrast theme.
   - Change: Requires VS Code 1.90 or later.

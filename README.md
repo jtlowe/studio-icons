@@ -1,52 +1,65 @@
 # Studio Icons
 
-A Visual Studio Code file icon theme that uses icons from the [Visual Studio 2026 Image Library](https://www.microsoft.com/en-us/download/details.aspx?id=35825), matched to the file types Visual Studio assigns them to. If Visual Studio has an icon for a file type, this theme uses it. Otherwise it uses the closest library icon, or an original one drawn in a similar style for types such as archives, PDF, Rust, Go, Lua, and Dart.
+Visual Studio 2026's file icons, for Visual Studio Code.
 
-One theme covers light, dark, and high contrast. The icons switch with your color theme.
+![The Explorer with Studio Icons in the light, dark, high contrast dark, and high contrast light themes](images/preview.png)
 
-![Studio Icons in the light, dark, and both high contrast themes](images/preview.png)
+- **Familiar icons.** Files get the icon Visual Studio 2026 gives them, with artwork from Microsoft's [Visual Studio Image Library](https://www.microsoft.com/en-us/download/details.aspx?id=35825).
+- **More file types.** Where Visual Studio has no icon, the theme uses a fitting one from the library or an original drawn in the same style. Original icons cover Rust, Go, Lua, Dart, Helm, PDF, archives, and more.
+- **Every color theme.** Icons switch automatically between light, dark, and high contrast. Dark colors are calculated the way Visual Studio does it.
 
-This extension is not made or endorsed by Microsoft.
+## Get started
 
-The Cargo and Rust configuration icon is adapted from the [Rust logo](https://github.com/rust-lang/rust-artwork/tree/master/logo), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was simplified and recolored. This extension is not affiliated with or endorsed by the Rust project.
+1. Install [Studio Icons](https://marketplace.visualstudio.com/items?itemName=jtlowe.vscode-icon-theme) from the Marketplace.
+2. Open the Command Palette and run **Preferences: File Icon Theme**.
+3. Choose **Studio Icons**.
 
-## Use it
+Requires VS Code 1.90 or later.
 
-Run **Preferences: File Icon Theme** from the Command Palette and choose **Studio Icons**.
+If a file type is missing or has the wrong icon, [open an issue](https://github.com/jtlowe/studio-icons/issues). See the [changelog](CHANGELOG.md) for what's new.
 
-## Develop
+## Contributing
 
-Requires Node.js 24. The extension has no runtime code; the scripts generate a theme file and recolored SVGs into `dist/`.
+You need Node.js 24. The extension has no runtime code: a build script generates the theme file and recolored icons in `dist/`.
+
+```
+git clone https://github.com/jtlowe/studio-icons.git
+cd studio-icons
+npm ci
+npm run check
+```
 
 | Command | What it does |
 |---|---|
 | `npm run check` | Type-checks, builds, and tests |
-| `npm run preview` | Writes `dist/gallery.html` with every icon in every theme |
-| `npm run package` | Creates the `.vsix` |
+| `npm run build` | Generates `dist/` |
+| `npm run preview` | Writes `dist/gallery.html`, which shows every icon in every theme. Build first. |
+| `npm run package` | Builds and creates the `.vsix` |
 
-### Where things are
+### Add or change an icon
 
-| Path | Contents |
-|---|---|
-| `src/mappings/overrides.ts` | Our mappings for files Visual Studio has no icon for. **Most changes go here.** |
-| `src/mappings/visual-studio.json` | Visual Studio's own mappings. Generated; don't edit. |
-| `src/palette.ts` | Dark colors, calculated the way Visual Studio does, and high contrast colors |
-| `src/custom-colors.ts` | Colors for specific icons that should differ from the calculated ones |
-| `icons/original/` | Icons drawn for this project, plus `RustConfig.svg`, adapted from the Rust logo |
-| `icons/microsoft/` | Library icons the theme uses |
+1. In `src/mappings/overrides.ts`, add the extension, file name, or language ID to a rule. Extensions and file names must be lowercase.
+2. If the icon is new, add its SVG, named after the rule's `icon`. Library icons go in `icons/microsoft/`, and original artwork goes in `icons/original/`.
+3. Run `npm run check`, then `npm run preview` to see the result.
 
-### Add a file type
+Visual Studio's own icon takes priority, so the tests reject a rule that replaces one unless it is listed in `replacesVisualStudio`. They also catch conflicting rules, missing or unused library artwork, and icons that are hard to see against their background.
 
-1. Add the extension or file name to a rule in `src/mappings/overrides.ts`.
-2. If it needs a new library icon, copy the SVG into `icons/microsoft/`. Put original artwork in `icons/original/`.
-3. Run `npm run check`. It fails on conflicts, missing artwork, unreadable icons, and rules that replace one of Visual Studio's icons.
+To adjust an icon's colors in a particular theme, use `src/custom-colors.ts`.
 
 ### Update to a new Visual Studio release
 
-Export Visual Studio's extension-to-moniker map as JSON, download the matching Image Library, then run:
+You need a JSON file that maps extensions to Visual Studio's icon names (monikers), such as `{ ".cs": "KnownMonikers.CSFileNode" }`, and the SVGs from the matching Image Library in one folder. Then run:
 
 ```
-npm run import -- <map.json> <library images folder>
+npm run import -- <map.json> <images folder>
 ```
 
-This refreshes the mappings and copies only the icons in use.
+This regenerates `src/mappings/visual-studio.json` and replaces everything in `icons/microsoft/` with the library icons the theme uses. Don't edit `visual-studio.json` by hand; put mapping changes in `overrides.ts`.
+
+## License
+
+The code and most original artwork are under the MIT License. The Microsoft icons, the Rust logo, and the Studio Icons logo have their own terms. Read [LICENSE.md](LICENSE.md) before reusing any artwork.
+
+The Cargo and Rust configuration icon is adapted from the [Rust logo](https://github.com/rust-lang/rust-artwork/tree/master/logo), simplified and recolored, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+This extension is not made or endorsed by, or affiliated with, Microsoft or the Rust project.

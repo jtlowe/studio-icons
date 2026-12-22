@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { variants } from "../src/palette.ts";
 import { paths } from "../src/paths.ts";
-import { recolor } from "../src/svg.ts";
+import { optimizeIcon, recolor } from "../src/svg.ts";
 import { buildTheme, iconId, iconSource, usedIcons } from "../src/theme.ts";
 
 rmSync(paths.dist, { recursive: true, force: true });
@@ -11,7 +11,7 @@ mkdirSync(paths.distIcons, { recursive: true });
 const errors: string[] = [];
 for (const name of usedIcons) {
   try {
-    const source = readFileSync(iconSource(name), "utf8");
+    const source = optimizeIcon(readFileSync(iconSource(name), "utf8"));
     for (const variant of variants) {
       writeFileSync(join(paths.distIcons, `${iconId(name, variant)}.svg`), recolor(source, variant, name));
     }

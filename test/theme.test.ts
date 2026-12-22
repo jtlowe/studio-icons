@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { test } from "node:test";
+import { customColors } from "../src/custom-colors.ts";
 import { folders, overrides } from "../src/mappings/overrides.ts";
 import { backgrounds, contrast, themeColor, variants } from "../src/palette.ts";
 import { paths } from "../src/paths.ts";
@@ -67,6 +68,23 @@ test("dark colors match a Visual Studio 2026 screenshot", () => {
   for (const [light, dark] of Object.entries(measured)) assert.equal(themeColor(light, "dark"), dark);
 });
 
+test("custom colors win, and a custom light color carries over to other themes", () => {
+  assert.equal(themeColor("#DE590B", "dark", { "#DE590B": { dark: "#ABCDEF" } }), "#ABCDEF");
+  assert.equal(themeColor("#DE590B", "light", { "#DE590B": { dark: "#ABCDEF" } }), "#DE590B");
+  assert.equal(themeColor("#DE590B", "dark", { "#DE590B": { light: "#A0522D" } }), themeColor("#A0522D", "dark"));
+});
+
+test("every custom color applies to a color its icon really uses", () => {
+  for (const [name, colors] of Object.entries(customColors)) {
+    assert.ok(usedIcons.includes(name), `${name} is not an icon in the theme`);
+    const used = colorsOf(readFileSync(iconSource(name), "utf8"));
+    for (const [source, replacements] of Object.entries(colors)) {
+      assert.ok(used.has(source), `${name} does not use ${source}; it uses ${[...used].join(", ")}`);
+      for (const color of Object.values(replacements)) assert.match(color, /^#[0-9A-F]{6}$/, `${name}: ${color}`);
+    }
+  }
+});
+
 test("nothing supported in 1.6.6 was dropped", () => {
   const removed = new Set(["xsls", "rootfolder"]); // a typo, and a folder name that only existed for testing
   const names = [...previous.fileNames, ...previous.fileExtensions.map((e) => `file.${e}`)];
@@ -85,7 +103,7 @@ test("every icon is readable on its background", () => {
       if (variant === "dark" && faintInVisualStudio.has(name)) continue;
       for (const background of backgrounds[variant]) {
         // An icon may have low-contrast details, but its strongest color must stand out.
-        const best = Math.max(...colors.map((c) => contrast(themeColor(c, variant), background)));
+        const best = Math.max(...colors.map((c) => contrast(themeColor(c, variant, customColors[name]), background)));
         assert.ok(best >= minimum[variant], `${name} ${variant} on ${background}: ${best.toFixed(2)}`);
       }
     }

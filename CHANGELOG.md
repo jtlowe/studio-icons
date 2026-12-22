@@ -8,6 +8,7 @@
   - Feature: Library icons for many types Visual Studio does not register, including shader, 3D, report, log, patch, Bicep, and package files.
   - Feature: Files without a known extension now get an icon from their language.
   - Fix: High contrast icons are now visible in the light high contrast theme.
+  - Change: New logo with the Visual Studio 2026 folder shape.
   - Change: Requires VS Code 1.90 or later.
   - Internal: Rewrote the build in TypeScript with no runtime dependencies, and added tests.
 

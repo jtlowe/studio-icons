@@ -8,6 +8,8 @@ One theme covers light, dark, and high contrast. The icons switch with your colo
 
 This extension is not made or endorsed by Microsoft.
 
+The Cargo and Rust configuration icon is adapted from the [Rust logo](https://github.com/rust-lang/rust-artwork/tree/master/logo), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was simplified and recolored. This extension is not affiliated with or endorsed by the Rust project.
+
 ## Use it
 
 Run **Preferences: File Icon Theme** from the Command Palette and choose **Studio Icons**.

@@ -26,7 +26,14 @@ export const overrides: Rule[] = [
   { icon: "PageLayoutFile", extensions: words("indd indl indt inml") },
   { icon: "PdfFile", extensions: ["pdf"] },
   { icon: "DiagramFile", extensions: ["vsdx"] },
-  { icon: "RustFile", extensions: words("rs rlib"), fileNames: words("cargo.toml cargo.lock"), languageIds: ["rust"] },
+  { icon: "RustFile", extensions: ["rs"], languageIds: ["rust"] },
+  {
+    icon: "RustConfig",
+    extensions: ["rlib"],
+    fileNames: words(
+      "cargo.toml cargo.lock rust-toolchain rust-toolchain.toml rustfmt.toml .rustfmt.toml clippy.toml .clippy.toml",
+    ),
+  },
   { icon: "GoFile", extensions: ["go"], fileNames: words("go.mod go.sum go.work"), languageIds: ["go"] },
   { icon: "LuaFile", extensions: ["lua"], languageIds: ["lua"] },
   { icon: "DartFile", extensions: ["dart"], fileNames: ["pubspec.lock"], languageIds: ["dart"] },

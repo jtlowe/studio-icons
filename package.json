@@ -54,6 +54,7 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "preview": "node scripts/preview.ts",
+    "compare": "node scripts/compare.ts",
     "import": "node scripts/import-visual-studio.ts",
     "typecheck": "tsc",
     "test": "node --test test/*.test.ts",

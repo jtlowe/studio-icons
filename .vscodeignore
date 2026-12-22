@@ -1,5 +1,6 @@
 **
-!dist/**
+!dist/icons/**
+!dist/*-icon-theme.json
 !images/logo.png
 !package.json
 !README.md

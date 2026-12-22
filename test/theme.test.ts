@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { test } from "node:test";
 import { customColors } from "../src/custom-colors.ts";
-import { folders, overrides } from "../src/mappings/overrides.ts";
+import { folders, overrides, replacesVisualStudio } from "../src/mappings/overrides.ts";
 import { backgrounds, contrast, themeColor, variants } from "../src/palette.ts";
 import { paths } from "../src/paths.ts";
 import { colorsOf } from "../src/svg.ts";
@@ -58,10 +58,10 @@ const iconByExtension = (name: string, map: Record<string, string>) => {
   return parts.slice(1).map((_, i) => map[parts.slice(i + 1).join(".")]).find(Boolean);
 };
 
-test("Visual Studio's icon always wins unless it is a blank document", () => {
+test("Visual Studio's icon wins unless it is a blank document or a listed exception", () => {
   const names = overrides.flatMap((r) => [...(r.fileNames ?? []), ...(r.extensions ?? []).map((e) => `file.${e}`)]);
   const replaced = names.filter((n) => (iconByExtension(n, visualStudioMap) ?? "Document") !== "Document");
-  assert.deepEqual(replaced, []);
+  assert.deepEqual(replaced.sort(), [...replacesVisualStudio].sort());
 });
 
 test("dark colors match a Visual Studio 2026 screenshot", () => {

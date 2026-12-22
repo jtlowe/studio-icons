@@ -1,7 +1,7 @@
 /**
  * Studio Icons' own choices, layered on top of visual-studio.json.
  * Visual Studio's choice always wins: rules only cover files it does not register or shows as
- * a blank document. The tests enforce this.
+ * a blank document. The tests enforce this, except for the names in `replacesVisualStudio`.
  */
 export interface Rule {
   icon: string;
@@ -12,12 +12,15 @@ export interface Rule {
 
 const words = (text: string) => text.trim().split(/\s+/);
 
+/** File names that deliberately replace Visual Studio's icon: Helm charts, which it shows as plain YAML and JSON. */
+export const replacesVisualStudio = words("chart.yaml chart.yml values.yaml values.yml values.schema.json");
+
 export const overrides: Rule[] = [
   // Visual Studio registers these, but only with a blank document
   { icon: "ArchiveFile", extensions: words("zip 7z rar tar gz cab ace") },
 
   // File types Visual Studio does not register
-  { icon: "ArchiveFile", extensions: words("xz bz2 bzip2 tgz zst txz tbz2 lz4 lzma br") },
+  { icon: "ArchiveFile", extensions: words("xz bz2 bzip2 tgz zst txz tbz2 lz lz4 lzma z br") },
   { icon: "LayeredImageFile", extensions: words("psd psb") },
   { icon: "VectorFile", extensions: ["ai"] },
   { icon: "PageLayoutFile", extensions: words("indd indl indt inml") },
@@ -27,6 +30,7 @@ export const overrides: Rule[] = [
   { icon: "GoFile", extensions: ["go"], fileNames: words("go.mod go.sum go.work"), languageIds: ["go"] },
   { icon: "LuaFile", extensions: ["lua"], languageIds: ["lua"] },
   { icon: "DartFile", extensions: ["dart"], fileNames: ["pubspec.lock"], languageIds: ["dart"] },
+  { icon: "HelmChart", fileNames: words("chart.yaml chart.yml chart.lock values.yaml values.yml values.schema.json .helmignore") },
   { icon: "Sound", extensions: words("aac mp3 flac m4a wma aiff wav opus oga mid midi") },
   { icon: "Media", extensions: words("flv f4v vob ogg gifv qt yuv rm rmvb mp2 mpv m2v") },
   {
@@ -58,7 +62,7 @@ export const overrides: Rule[] = [
   { icon: "StyleSheet", extensions: words("pcss postcss"), languageIds: words("css postcss") },
   { icon: "BuildStyle", extensions: ["styl"] },
   { icon: "Console", extensions: words("sh bash zsh fish ksh csh"), languageIds: words("shellscript bat") },
-  { icon: "PowershellFile", extensions: ["ps1"], languageIds: ["powershell"] },
+  { icon: "PowershellFile", extensions: words("ps1 ps1xml"), languageIds: ["powershell"] },
   { icon: "PowerShellModule", extensions: words("psm1 psd1") },
   { icon: "PowerShellProject", extensions: ["pssproj"] },
   { icon: "MakeFile", extensions: words("make mk nmake"), fileNames: words("makefile gnumakefile make mak"), languageIds: ["makefile"] },
@@ -67,8 +71,8 @@ export const overrides: Rule[] = [
   { icon: "EditorConfigFile", extensions: ["globalconfig"], fileNames: [".editorconfig"] },
   {
     icon: "SettingsFile",
-    extensions: words("toml dlc"),
-    fileNames: words(".jshintignore .buildignore procfile .env"),
+    extensions: words("toml dlc env"),
+    fileNames: words(".jshintignore .buildignore procfile .env .env.local .env.development .env.production .env.test"),
     languageIds: words("ini properties"),
   },
   { icon: "Property", extensions: words("properties prop") },
@@ -83,14 +87,14 @@ export const overrides: Rule[] = [
   },
   { icon: "VirtualMachine", extensions: words("vdi vbox vbox-prev vhd vhdx vmdk ova ovf qcow2") },
   { icon: "Database", languageIds: ["sql"] },
-  { icon: "DatabaseFile", extensions: words("sqlite sqlite3 db ldf ndf dacpac bacpac") },
+  { icon: "DatabaseFile", extensions: words("sqlite sqlite3 db db3 s3db ldf ndf dacpac bacpac") },
   { icon: "Library", extensions: words("lib a") },
   { icon: "DynamicLibrary", extensions: words("so dylib") },
   { icon: "Lock", extensions: ["lock"] },
   { icon: "Calendar", extensions: ["ics"] },
   { icon: "Message", extensions: ["mailmap"] },
   { icon: "XmlFile", extensions: words("iml xquery"), languageIds: words("xml xsl") },
-  { icon: "TextFile", extensions: words("rtf bib rst"), fileNames: ["readme"] },
+  { icon: "TextFile", extensions: words("rtf bib rst nfo"), fileNames: ["readme"] },
   { icon: "MarkdownFile", extensions: words("markdown md.rendered mdx rmd"), languageIds: ["markdown"] },
   { icon: "YamlFile", languageIds: words("yaml dockercompose") },
   { icon: "WebURL", extensions: ["url"] },
@@ -99,7 +103,7 @@ export const overrides: Rule[] = [
   { icon: "Git", fileNames: words(".gitignore .gitconfig .gitattributes .gitmodules .gitkeep .git-blame-ignore-revs"), languageIds: words("ignore git-commit git-rebase") },
   {
     icon: "Docker",
-    extensions: words("dockerfile dcproj"),
+    extensions: words("dockerfile dockerignore dcproj"),
     fileNames: words("dockerfile containerfile .dockerignore"),
     languageIds: ["dockerfile"],
   },
@@ -157,7 +161,7 @@ export const overrides: Rule[] = [
   { icon: "ModelThreeD", extensions: words("stl gltf glb 3mf 3ds dae blend usd usdz") },
   { icon: "MTLFile", extensions: ["mtl"] },
   { icon: "UnrealEngine", extensions: words("uplugin uasset umap") },
-  { icon: "CD", extensions: ["iso"] },
+  { icon: "CD", extensions: words("iso dmg") },
   { icon: "OfficeOutlook2013", extensions: words("pst ost oft") },
   { icon: "EditNotebook", extensions: words("ipynb dib") },
   { icon: "AzureResourceGroup", extensions: words("bicep bicepparam deployproj"), languageIds: words("bicep bicep-params") },

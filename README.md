@@ -5,7 +5,7 @@ Visual Studio 2026's file icons, for Visual Studio Code.
 ![The Explorer with Studio Icons in the light, dark, high contrast dark, and high contrast light themes](images/preview.png)
 
 - **Familiar icons.** Files get the icon Visual Studio 2026 gives them, with artwork from Microsoft's [Visual Studio Image Library](https://www.microsoft.com/en-us/download/details.aspx?id=35825).
-- **More file types.** Where Visual Studio has no icon, the theme uses a fitting one from the library or an original drawn in the same style. Original icons cover Rust, Go, Lua, Dart, Helm, PDF, archives, and more.
+- **More file types.** Where Visual Studio has no icon, the theme uses a fitting one from the library or an original drawn in the same style. Original icons cover Go, Lua, Dart, Helm, PDF, archives, and more.
 - **Every color theme.** Icons switch automatically between light, dark, and high contrast. Dark colors are calculated the way Visual Studio does it.
 
 ## Get started
@@ -58,8 +58,6 @@ This regenerates `src/mappings/visual-studio.json` and replaces everything in `i
 
 ## License
 
-The code and most original artwork are under the MIT License. The Microsoft icons, the Rust logo, and the Studio Icons logo have their own terms. Read [LICENSE.md](LICENSE.md) before reusing any artwork.
+The code and most original artwork are under the MIT License. Some artwork, including the Microsoft icons and the Studio Icons logo, has its own terms. Read [LICENSE.md](LICENSE.md) before reusing any artwork.
 
-The Cargo and Rust configuration icon is adapted from the [Rust logo](https://github.com/rust-lang/rust-artwork/tree/master/logo), simplified and recolored, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-This extension is not made or endorsed by, or affiliated with, Microsoft or the Rust project.
+This extension is not made or endorsed by, or affiliated with, Microsoft.

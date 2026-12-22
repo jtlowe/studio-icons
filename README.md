@@ -1,6 +1,6 @@
 # Studio Icons
 
-A Visual Studio Code file icon theme that uses icons from the [Visual Studio 2026 Image Library](https://www.microsoft.com/en-us/download/details.aspx?id=35825), matched to the file types Visual Studio assigns them to. File types the library doesn't cover, such as archives, PDF, Rust, Go, Lua, and Dart, have original icons drawn in a similar style.
+A Visual Studio Code file icon theme that uses icons from the [Visual Studio 2026 Image Library](https://www.microsoft.com/en-us/download/details.aspx?id=35825), matched to the file types Visual Studio assigns them to. If Visual Studio has an icon for a file type, this theme uses it. Otherwise it uses the closest library icon, or an original one drawn in a similar style for types such as archives, PDF, Rust, Go, Lua, and Dart.
 
 One theme covers light, dark, and high contrast. The icons switch with your color theme.
 
@@ -26,9 +26,9 @@ Requires Node.js 24. The extension has no runtime code; the scripts generate a t
 
 | Path | Contents |
 |---|---|
-| `src/mappings/overrides.ts` | Our mappings. **Most changes go here.** |
+| `src/mappings/overrides.ts` | Our mappings for files Visual Studio has no icon for. **Most changes go here.** |
 | `src/mappings/visual-studio.json` | Visual Studio's own mappings. Generated; don't edit. |
-| `src/palette.ts` | The dark color for each source color |
+| `src/palette.ts` | Dark colors, calculated the way Visual Studio does, and high contrast colors |
 | `icons/original/` | Icons drawn for this project |
 | `icons/microsoft/` | Library icons the theme uses |
 
@@ -36,7 +36,7 @@ Requires Node.js 24. The extension has no runtime code; the scripts generate a t
 
 1. Add the extension or file name to a rule in `src/mappings/overrides.ts`.
 2. If it needs a new library icon, copy the SVG into `icons/microsoft/`. Put original artwork in `icons/original/`.
-3. Run `npm run check`. It fails on conflicts, missing artwork, and colors with no dark version.
+3. Run `npm run check`. It fails on conflicts, missing artwork, unreadable icons, and rules that replace one of Visual Studio's icons.
 
 ### Update to a new Visual Studio release
 

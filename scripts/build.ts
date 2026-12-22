@@ -24,5 +24,5 @@ if (errors.length) {
   process.exit(1);
 }
 
-writeFileSync(paths.themeFile, JSON.stringify(buildTheme()));
+for (const variant of variants) writeFileSync(paths.themeFiles[variant], JSON.stringify(buildTheme(variant)));
 console.log(`Built ${usedIcons.length} icons in ${variants.length} variants`);

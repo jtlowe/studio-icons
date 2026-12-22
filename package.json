@@ -38,6 +38,16 @@
         "id": "vscode-icon-theme",
         "label": "Studio Icons",
         "path": "./dist/studio-icons-icon-theme.json"
+      },
+      {
+        "id": "studio-icons-hc-dark",
+        "label": "Studio Icons (High Contrast Dark)",
+        "path": "./dist/studio-icons-hc-dark-icon-theme.json"
+      },
+      {
+        "id": "studio-icons-hc-light",
+        "label": "Studio Icons (High Contrast Light)",
+        "path": "./dist/studio-icons-hc-light-icon-theme.json"
       }
     ]
   },

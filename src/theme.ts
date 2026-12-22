@@ -48,7 +48,12 @@ export function iconSource(name: string): string {
 
 export const iconId = (name: string, variant: Variant) => `${name}.${variant}`;
 
-export function buildTheme() {
+/**
+ * VS Code applies `highContrast` to both its black and white high contrast themes, so the
+ * default icons are a compromise. Passing "dark" or "light" uses those brighter or darker
+ * icons instead, for a theme that suits only one of the two.
+ */
+export function buildTheme(highContrast: Variant = "contrast") {
   const section = (variant: Variant) => {
     const ids = (map: Record<string, string>) =>
       Object.fromEntries(Object.entries(map).sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, name]) => [key, iconId(name, variant)]));
@@ -61,12 +66,13 @@ export function buildTheme() {
       languageIds: ids(associations.languageIds),
     };
   };
+  const used = variants.filter((v) => v !== "contrast" || v === highContrast);
   return {
     iconDefinitions: Object.fromEntries(
-      usedIcons.flatMap((name) => variants.map((v) => [iconId(name, v), { iconPath: `./icons/${iconId(name, v)}.svg` }])),
+      usedIcons.flatMap((name) => used.map((v) => [iconId(name, v), { iconPath: `./icons/${iconId(name, v)}.svg` }])),
     ),
     ...section("dark"),
     light: section("light"),
-    highContrast: section("contrast"),
+    highContrast: section(highContrast),
   };
 }

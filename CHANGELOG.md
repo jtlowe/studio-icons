@@ -1,9 +1,9 @@
 ## 2.0.0 (unreleased)
   - Change: All icons now come from the Visual Studio 2026 Image Library.
-  - Change: Files use the icon Visual Studio 2026 gives them. Other icons only fill in where it has none. Some special file names, such as package.json, now show the icon for their extension.
+  - Change: Files use the icon Visual Studio 2026 gives them. Other icons only fill in where it has none, except for Helm chart files. Some special file names, such as package.json, now show the icon for their extension.
   - Change: Dark colors are calculated the same way Visual Studio does it.
   - Feature: Expanded folders have an open folder icon. Visual Studio shows the same icon either way.
-  - Feature: Original icons for archives, PDF, Rust, Go, Lua, Dart, Adobe, and Visio files, and solution filters.
+  - Feature: Original icons for archives, PDF, Rust, Go, Lua, Dart, Helm, Adobe, and Visio files, and solution filters.
   - Feature: Icons for many more file types, including .mjs, .cjs, .yml, .slnx, .vue, .xaml, and Dockerfile.
   - Feature: Library icons for many types Visual Studio does not register, including shader, 3D, report, log, patch, Bicep, and package files.
   - Feature: Files without a known extension now get an icon from their language.

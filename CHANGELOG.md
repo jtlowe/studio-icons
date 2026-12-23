@@ -1,4 +1,4 @@
-## 2.0.0 (unreleased)
+## 2.0.0 (December 22, 2026)
   - Change: All icons now come from the Visual Studio 2026 Image Library.
   - Change: Files use the icon Visual Studio 2026 gives them. Other icons only fill in where it has none, except for Helm chart files and CMakeLists.txt. Some special file names, such as package.json, now show the icon for their extension.
   - Change: Dark colors are calculated the same way Visual Studio does it.

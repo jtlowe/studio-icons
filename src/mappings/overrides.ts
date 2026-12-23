@@ -191,7 +191,7 @@ export const folders = {
   defaults: {
     file: "Document",
     folder: "FolderClosed",
-    folderExpanded: "FolderOpened", // our own drawing; the library's looks the same as FolderClosed
+    folderExpanded: "FolderOpened",
     rootFolder: "SpecialFolderClosed",
     rootFolderExpanded: "SpecialFolderOpened",
   },
